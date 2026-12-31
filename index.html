@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C P View</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head>
+<body>
+<div class="retro-chess-bg" aria-hidden="true">
+  <span>♞</span><span>♜</span><span>♝</span><span>♛</span><span>♟</span>
+  <span>♚</span><span>♟</span><span>♝</span><span>♞</span><span>♜</span>
+</div>
+<main>
+  <section id="home">
+    <div class="home-hero">
+      <div class="home-copy">
+        <p class="profile-kicker">Chess · Review · Play</p>
+        <h1>C P View</h1>
+        <p class="muted">Review your games. Save your best moments. Challenge a friend.</p>
+        <form id="search">
+          <input id="username" placeholder="Enter Chess.com username" aria-label="Chess.com username" required>
+          <button class="primary">Analyze games</button>
+        </form>
+        <div id="home-profile-card" class="home-user-profile" aria-live="polite">
+          <div id="home-profile-avatar" class="home-user-avatar" aria-hidden="true">♟</div>
+          <div class="home-user-details">
+            <span class="home-user-label">PLAYER PROFILE</span>
+            <strong id="home-profile-name">Your Chess.com profile</strong>
+            <span id="home-profile-meta" class="muted">Enter a username to preview your profile.</span>
+          </div>
+          <strong id="home-profile-rating" class="home-user-rating">CHESS.COM</strong>
+        </div>
+        <div class="play-entry">
+          <button id="play-style-ai-home" class="primary" type="button">Play against your AI</button>
+          <button id="open-play" type="button">Play with a friend</button>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+      <div class="knight-showcase">
+        <div class="showcase-heading"><span>KNIGHT'S TOUR</span><span class="showcase-live"><i></i> IN MOTION</span></div>
+        <div class="knight-board" aria-hidden="true">
+          <span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span>
+          <span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span>
+          <span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span>
+          <span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span><span class="mini-square"></span>
+          <span class="knight-token">♞</span>
+        </div>
+        <div class="showcase-caption"><strong>Think two moves ahead.</strong><span>A little retro. A lot of chess.</span></div>
+        <div class="showcase-coordinates" aria-hidden="true">e4&nbsp; · &nbsp;f6&nbsp; · &nbsp;g8&nbsp; · &nbsp;h6</div>
+      </div>
+    </div>
+    <div class="home-features" aria-label="What you can do">
+      <div><span>01</span><strong>Review games</strong><small>Move through every match</small></div>
+      <div><span>02</span><strong>Save Sigma matches</strong><small>Keep your best games close</small></div>
+      <div><span>03</span><strong>Train your AI</strong><small>Learn from your Chess.com games</small></div>
+    </div>
+  </section>
+  <section id="play" hidden>
+    <button data-go="home">Back to home</button>
+    <div class="room-card">
+      <div>
+        <p class="profile-kicker">Live chess</p>
+        <h2>Play with room code</h2>
+      </div>
+      <div class="room-actions">
+        <button id="create-room" class="primary" type="button">Create room</button>
+        <form id="join-room" class="join-room">
+          <input id="room-code" maxlength="8" placeholder="Room code" aria-label="Room code" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+      <p id="room-status" class="muted" aria-live="polite"></p>
+    </div>
+    <div id="live-layout" class="layout" hidden>
+      <div id="play-board" class="board" role="grid" aria-label="Live chessboard"></div>
+      <aside>
+        <div class="card">
+          <p class="profile-kicker">Match</p>
+          <p id="live-status"></p>
+        </div>
+        <div class="card evaluation-card">
+          <span class="evaluation-label">Stockfish evaluation</span>
+          <strong id="live-evaluation">—</strong>
+          <p id="live-evaluation-status" class="muted" role="status">Ready when the game starts</p>
+        </div>
+        <div class="card"><ol id="live-moves"></ol></div>
+      </aside>
+    </div>
+  </section>
+  <section id="games" hidden>
+    <button data-go="home">Back to home</button>
+    <div class="profile-card">
+      <div id="profile-avatar" class="profile-avatar">?</div>
+      <div class="profile-main">
+        <p class="profile-kicker">Player profile</p>
+        <h2 id="profile-name">Choose a game</h2>
+        <p id="profile-meta" class="muted"></p>
+      </div>
+      <div id="profile-ratings" class="profile-ratings"></div>
+    </div>
+    <div class="style-ai-promo">
+      <div>
+        <p class="profile-kicker">YOUR PERSONAL CHESS AI</p>
+        <h3>Play against a version of your style</h3>
+        <p class="muted">Learn from your fetched games, then challenge your own patterns.</p>
+      </div>
+      <button id="start-style-ai" class="primary" type="button">Analyze games &amp; play</button>
+    </div>
+    <div class="history-heading">
+      <h2>Game history</h2>
+      <div class="history-tools">
+        <p id="history-count" class="muted"></p>
+        <button id="sigma-filter" class="sigma-filter" type="button" aria-pressed="false">
+          <span aria-hidden="true">✦</span> Sigma matches <span id="sigma-count" class="sigma-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="tally"></div>
+    <div id="list"></div>
+  </section>
+  <section id="training-ai" hidden>
+    <button data-go="games">Back to game history</button>
+    <div class="ai-page-heading">
+      <p class="profile-kicker">TRAINING MODE</p>
+      <h2>Your style, across the board</h2>
+      <p id="ai-style-source" class="muted"></p>
+    </div>
+    <div class="ai-style-card card">
+      <div>
+        <span class="evaluation-label">Style snapshot</span>
+        <strong id="ai-style-title"></strong>
+        <p id="ai-style-description" class="muted"></p>
+      </div>
+      <div id="ai-style-insights" class="ai-style-insights"></div>
+    </div>
+    <div class="ai-game-controls card">
+      <div class="ai-side-controls" role="group" aria-label="Choose your color">
+        <span class="evaluation-label">Play as</span>
+        <button type="button" data-ai-color="w" aria-pressed="true">White</button>
+        <button type="button" data-ai-color="b" aria-pressed="false">Black</button>
+      </div>
+      <button id="ai-fullscreen-toggle" type="button" aria-pressed="false">Full screen</button>
+      <button id="ai-new-game" class="primary" type="button">New game</button>
+    </div>
+    <div id="ai-game-layout" class="layout ai-game-layout">
+      <div class="ai-board-wrap">
+        <div class="ai-match-profile ai-match-profile-shadow">
+          <div id="ai-opponent-avatar" class="ai-match-avatar ai-match-avatar-shadow" aria-hidden="true">?</div>
+          <div class="ai-match-details">
+            <span class="ai-match-label">YOUR STYLE AI</span>
+            <strong id="ai-opponent-name"></strong>
+            <small id="ai-opponent-side"></small>
+          </div>
+          <div id="ai-opponent-captures" class="ai-captured-tray" role="group" hidden></div>
+          <span id="ai-opponent-king" class="ai-match-king" aria-hidden="true">♚</span>
+        </div>
+        <div class="ai-profile-comment" role="status" aria-live="polite">
+          <span id="ai-comment-speaker" class="ai-comment-speaker">YOUR STYLE AI</span>
+          <p id="ai-move-commentary">Make a move and I’ll share a quick comment.</p>
+        </div>
+        <div id="ai-board" class="board" role="grid" aria-label="Chessboard against your style AI"></div>
+        <div class="ai-match-profile ai-match-profile-human">
+          <div id="ai-human-avatar" class="ai-match-avatar" aria-hidden="true">?</div>
+          <div class="ai-match-details">
+            <span class="ai-match-label">YOU</span>
+            <strong id="ai-human-name"></strong>
+            <small id="ai-human-side"></small>
+          </div>
+          <div id="ai-human-captures" class="ai-captured-tray" role="group" hidden></div>
+          <span id="ai-human-king" class="ai-match-king" aria-hidden="true">♔</span>
+        </div>
+      </div>
+      <aside>
+        <div class="card ai-status-card">
+          <p class="profile-kicker">MATCH STATUS</p>
+          <p id="ai-game-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="card">
+          <h3>Moves</h3>
+          <ol id="ai-moves" class="ai-moves"></ol>
+        </div>
+        <div class="card ai-engine-note">
+          <span class="evaluation-label">How your AI plays</span>
+          <p id="ai-engine-description" class="muted"></p>
+        </div>
+      </aside>
+      <button id="ai-fullscreen-exit" class="ai-fullscreen-exit" type="button" hidden>Exit full screen</button>
+    </div>
+  </section>
+  <section id="summary" hidden>
+    <button data-go="games">Back to games</button>
+    <h2>Game summary</h2>
+    <p id="players" class="muted"></p>
+    <div class="pair">
+      <div class="card">White accuracy<strong id="wacc"></strong></div>
+      <div class="card">Black accuracy<strong id="bacc"></strong></div>
+    </div>
+    <p class="muted">Accuracy appears only if Chess.com has already reviewed the game.</p>
+    <button class="primary" data-go="review">Review moves</button>
+  </section>
+  <section id="review" hidden>
+    <button data-go="summary">Back to summary</button>
+    <div class="review-tools">
+      <div>
+        <h2>Game review</h2>
+        <p id="review-analysis-status" class="muted" role="status">Analyze this game to classify every move.</p>
+      </div>
+      <button id="analyze-game" class="primary" type="button">Analyze game</button>
+    </div>
+    <p id="review-analysis-summary" class="review-analysis-summary" aria-live="polite"></p>
+    <p class="review-analysis-guide">Stockfish depth 12 grades every move: Brilliant (sound sacrifice), Great, Best, Excellent, Good, Inaccuracy, Mistake, Blunder, or Missed win.</p>
+    <div class="pair review-accuracy">
+      <div class="card">White accuracy<strong id="review-wacc">–</strong></div>
+      <div class="card">Black accuracy<strong id="review-bacc">–</strong></div>
+    </div>
+    <p id="move-player" class="muted" aria-live="polite"></p>
+    <div class="layout">
+      <div class="review-board-wrap">
+        <div id="board" role="img" aria-label="Chessboard"></div>
+        <nav class="review-navigation" aria-label="Review navigation">
+          <button id="prev" type="button" aria-label="Previous move" title="Previous move">‹</button>
+          <span id="review-ply" aria-live="polite">0 / 0</span>
+          <button id="next" class="primary" type="button" aria-label="Next move" title="Next move">›</button>
+        </nav>
+      </div>
+      <aside>
+        <div class="card move-list-card">
+          <h3>Moves</h3>
+          <ol id="moves"></ol>
+        </div>
+        <div class="card move-quality-card">
+          <h3>Move quality</h3>
+          <table aria-label="Move quality by player">
+            <thead><tr><th>Classification</th><th id="move-quality-white">White</th><th id="move-quality-black">Black</th></tr></thead>
+            <tbody id="move-quality-body"></tbody>
+          </table>
+        </div>
+        <div class="card evaluation-card">
+          <span class="evaluation-label">Stockfish evaluation</span>
+          <strong id="review-evaluation">—</strong>
+          <p id="review-evaluation-status" class="muted" role="status">Engine starts when review opens</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="checkmate-celebration" class="checkmate-celebration" role="status" aria-live="assertive" hidden>
+  <div class="mate-rays" aria-hidden="true"></div>
+  <div class="mate-card">
+    <button id="dismiss-mate" class="mate-dismiss" type="button" aria-label="Close checkmate result">×</button>
+    <div class="mate-pieces" aria-hidden="true"><span>♔</span><span>♛</span><span>♚</span></div>
+    <p class="profile-kicker">The game is over</p>
+    <h2>CHECKMATE</h2>
+    <p id="checkmate-message"></p>
+    <div id="mate-profiles" class="mate-profiles" aria-label="Player profiles"></div>
+  </div>
+</div>
+<div id="queen-capture-effect" class="queen-capture-effect" role="status" aria-live="polite" hidden>
+  <span id="queen-lost-piece" class="queen-lost-piece" aria-hidden="true">♛</span>
+  <div>
+    <strong>QUEEN LOST</strong>
+    <p id="queen-lost-message"></p>
+  </div>
+</div>
+<dialog id="opponent-profile">
+  <button id="close-profile" class="profile-close" type="button" aria-label="Close profile">×</button>
+  <div class="profile-card profile-dialog-card">
+    <div id="opponent-avatar" class="profile-avatar">?</div>
+    <div class="profile-main">
+      <p class="profile-kicker">Opponent profile</p>
+      <h2 id="opponent-name"></h2>
+      <p id="opponent-meta" class="muted"></p>
+    </div>
+  </div>
+  <div id="opponent-ratings" class="profile-ratings"></div>
+</dialog>
+<audio id="advantage-track" preload="none" loop hidden></audio>
+<audio id="piece-move-sound" preload="auto" hidden></audio>
+<script type="module" src="script.js"></script>
+</body>
+</html>
